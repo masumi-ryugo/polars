@@ -1,0 +1,33 @@
+[package]
+name = "polars-parquet-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+polars-parquet = { path = ".." }
+polars-buffer = { path = "../../polars-buffer" }
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "metadata_reader"
+path = "fuzz_targets/metadata_reader.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "thrift_metadata_decode"
+path = "fuzz_targets/thrift_metadata_decode.rs"
+test = false
+doc = false
+bench = false
