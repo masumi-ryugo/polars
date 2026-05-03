@@ -1,0 +1,32 @@
+[package]
+name = "polars-arrow-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+polars-arrow = { path = "..", features = ["io_ipc"] }
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "ipc_stream_reader"
+path = "fuzz_targets/ipc_stream_reader.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ipc_file_reader"
+path = "fuzz_targets/ipc_file_reader.rs"
+test = false
+doc = false
+bench = false
